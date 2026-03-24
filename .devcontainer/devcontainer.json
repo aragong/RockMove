@@ -1,7 +1,7 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/ubuntu
 {
-	"name": "python-template",
+	"name": "RockMove",
 	"build": {
 		"dockerfile": "../Dockerfile",
 		// sets the repository root directory as context for the Dockerfile,

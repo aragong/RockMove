@@ -1,10 +1,10 @@
 [project]
-name = "python-template"
+name = "RockMove"
 version = "0.1.3"
-description = "Add description here (this is a template)"
-authors = [{name = "German Aragon Caminero", email = "german.aragon@unican.es"}]
+description = "Rock movement detection in laboratory tests of rubble mound breakwaters"
+authors = [{name = "German Aragon", email = "aragong@unican.es"}]
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 classifiers = [
     "Topic :: Scientific/Engineering",
     "Topic :: Scientific/Engineering :: Physics",
@@ -12,7 +12,6 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -20,7 +19,10 @@ classifiers = [
 ]
 
 dependencies = [
+    "gradio>=5.0",
     "httpx>=0.27.0",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.10",
     "opentelemetry-api>=1.38.0",
     "opentelemetry-distro>=0.59b0",
     "opentelemetry-exporter-otlp>=1.38.0",
@@ -29,11 +31,14 @@ dependencies = [
     "opentelemetry-instrumentation-logging>=0.59b0",
     "opentelemetry-instrumentation-requests>=0.59b0",
     "opentelemetry-sdk>=1.38.0",
+    "Pillow>=10",
     "python-dotenv>=1.0.0",
+    "scikit-image>=0.24",
+    "scipy>=1.13",
 ]
 
 [project.urls]
-github = ""
+github = "https://github.com/aragong/RockMove.git"
 home = ""
 
 [tool.pytest]
@@ -132,8 +137,17 @@ ignore = [
 [tool.ruff.lint.extend-per-file-ignores]
 "tests/**/*.py" = [
     "ANN201", # do not require annotations in test functions
+    "ANN001", # missing type annotation for fn argument (tests)
+    "ANN201", # do not require annotations in test functions
+    "ANN202", # missing return type annotation for private function
+    "D101",   # missing docstring in public class (tests)
+    "D102",   # missing docstring in public method (tests)
     "D103",   # missing docstring in test functions
     "INP001", # do not require __init__.py files in test directories
+    "PLC0415",# allow imports inside helper functions in tests
+    "PLR2004",# magic values in assertions are fine in tests
+    "PT018",  # allow compound assertions in tests
+    "RUF003", # allow × in test comments
     "S101",   # use of `assert` statements,
     "S108",   # use of /tmp dir in tests
 ]

@@ -31,5 +31,11 @@
     },
     "[json]": {
         "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "chat.tools.terminal.autoApprove": {
+        "/^cd /workspaces/RockMove && uv lock && uv sync --all-packages 2>&1 \\| tail -20$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
     }
 }
